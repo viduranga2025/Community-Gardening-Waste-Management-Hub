@@ -1,0 +1,51 @@
+:root {
+    --primary: #1b4332;
+    --secondary: #40916c;
+    --accent: #d8f3dc;
+    --danger: #ef4444;
+    --bg: #f8faf9;
+}
+
+body { background: var(--bg); margin: 0; font-family: 'Inter', sans-serif; color: var(--primary); }
+
+.green-header {
+    background: white; padding: 20px; display: flex; justify-content: space-between;
+    align-items: center; border-bottom: 1px solid var(--accent);
+}
+.logo { display: flex; align-items: center; gap: 8px; }
+.logo h1 { font-size: 18px; margin: 0; color: var(--primary); }
+.logo span { font-weight: 300; opacity: 0.7; }
+.status-indicator.live { font-size: 10px; color: var(--danger); font-weight: bold; border: 1px solid var(--danger); padding: 4px 8px; border-radius: 6px; animation: blink 1.5s infinite; }
+
+@keyframes blink { 50% { opacity: 0.4; } }
+
+/* Sensor Grid */
+.sensor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 20px; }
+.sensor-card { background: var(--primary); color: white; padding: 15px; border-radius: 20px; box-shadow: 0 10px 20px rgba(27, 67, 50, 0.15); }
+.sensor-header { display: flex; align-items: center; gap: 8px; font-size: 11px; opacity: 0.8; }
+.sensor-value { font-size: 24px; font-weight: bold; margin: 10px 0; }
+.sensor-trend { font-size: 10px; padding: 2px 8px; border-radius: 5px; width: fit-content; background: rgba(255,255,255,0.1); }
+
+/* Circular Progress */
+.compost-card { background: white; margin: 0 20px 20px; padding: 20px; border-radius: 25px; text-align: center; }
+.circular-chart { max-width: 130px; margin: 10px auto; }
+.circle-bg { fill: none; stroke: #f1f5f9; stroke-width: 3; }
+.circle { fill: none; stroke-width: 3; stroke-linecap: round; stroke: var(--secondary); transition: stroke-dasharray 1.5s ease-in-out; }
+.percentage { fill: var(--primary); font-size: 0.5em; text-anchor: middle; font-weight: bold; }
+.days-text { color: #64748b; font-size: 13px; margin-top: 10px; }
+
+/* Plot Map */
+.garden-map-section { padding: 0 20px 100px; }
+.map-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 15px; }
+.plot { height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer; }
+.plot.occupied { background: #e2e8f0; color: #94a3b8; }
+.plot.free { background: var(--accent); color: var(--primary); border: 2px dashed var(--secondary); }
+.plot.active { background: var(--secondary); color: white; animation: pulse 2s infinite; }
+
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+/* Bottom Nav */
+.bottom-nav { position: fixed; bottom: 0; width: 100%; background: white; height: 75px; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid #f1f5f9; }
+.nav-item { color: #94a3b8; font-size: 20px; }
+.nav-item.active { color: var(--secondary); }
+.add-btn { background: var(--primary); color: white !important; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transform: translateY(-20px); box-shadow: 0 5px 15px rgba(27, 67, 50, 0.3); }
